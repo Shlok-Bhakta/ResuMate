@@ -1,20 +1,19 @@
 @import "../../styles/global.css";
-/* @font-face {
-	font-family: "CaskaydiaCoveNF";
-	src: url("/ResuMate/CaskCov.woff2");
-} */
-
 
 /* Set your monospace font (Required to have the editor working correctly!) */
 .carta-theme__main.carta-font-code {
 	font-family: "CaskaydiaCoveMono", monospace;
-	font-size: 1.1rem;
-	line-height: 1.1rem;
-    letter-spacing: normal;
+	font-size: 0.875rem; /* Optimized size for readability */
+	line-height: 1.25rem; /* Better line height for readability */
+    letter-spacing: -0.025em; /* Slight tightening for nerd font */
+    font-feature-settings: "liga" 1, "calt" 1; /* Enable ligatures */
 }
 
 .carta-theme__main.carta-editor {
-	@apply border-b-1 border-r-1 border-overlay0 rounded bg-mantle
+	@apply border-b-1 border-r-1 border-overlay0 rounded bg-mantle;
+	/* Force catppuccin colors */
+	background-color: #181825 !important; /* mantle */
+	color: #cdd6f4 !important; /* text */
 }
 
 .carta-theme__main .carta-editor ::selection {
@@ -53,10 +52,23 @@
 }
 
 
-/* Markdown input and renderer */
+/* Markdown input and renderer - optimized for performance */
 .carta-theme__main .carta-input,
 .carta-theme__main .carta-renderer {
-	@apply h-[calc(100svh-108px)] w-full overflow-y-scroll text-text
+	@apply h-[calc(100svh-108px)] w-full overflow-y-scroll text-text;
+	/* Performance optimizations */
+	contain: layout style paint;
+	will-change: scroll-position;
+	transform: translateZ(0); /* Force GPU acceleration */
+	/* Force catppuccin colors */
+	background-color: #181825 !important; /* mantle */
+	color: #cdd6f4 !important; /* text */
+}
+
+/* Ensure textarea specifically has correct colors */
+.carta-theme__main .carta-input textarea {
+	background-color: #181825 !important; /* mantle */
+	color: #cdd6f4 !important; /* text */
 }
 /* 
 .carta-font-code{

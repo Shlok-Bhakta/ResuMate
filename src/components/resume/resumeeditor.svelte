@@ -5,7 +5,7 @@
     import { resumeMd, resumeHtml, score, jobDescription, keywords, saveCurrentProject, header, editorShortcuts, tableify, saveState} from "$utils";
     let carta = new Carta({
             sanitizer: false,
-            theme: "catppuccin-mocha",
+            theme: "catppuccin-mocha", 
 
             extensions: [
                 editorShortcuts
@@ -13,33 +13,50 @@
     });
     $inspect(carta);
     
-    let scoreTimeout: number | null = null;
-    let saveTimeout: number | null = null;
+    let scoreTimeout: ReturnType<typeof setTimeout> | null = null;
+    let saveTimeout: ReturnType<typeof setTimeout> | null = null;
     
     function updateSaveState() {
         $saveState = 0; // Pending state
     }
 
+    // Optimize effect with proper dependencies and longer debounce for expensive operations
     $effect(() => {
-        $jobDescription
+        // Track only the specific dependencies we need
+        $resumeMd;
+        $header;
+        
+        // Update HTML immediately for editor preview
         $resumeHtml = carta.render($header + tableify($resumeMd));
         updateSaveState();
-        // this stops the expensive score function from running every time the editor updates
-        // it only runs when the user is idle for 3 seconds
+    });
+
+    // Separate effect for expensive scoring operations with longer debounce
+    $effect(() => {
+        $jobDescription;
+        $resumeMd;
+        
         if (scoreTimeout !== null) {
-            // return;
             clearTimeout(scoreTimeout);
         }
+        // Increased timeout for better performance - only score when user stops typing
+        scoreTimeout = setTimeout(() => {
+            score();
+        }, 1500);
+    });
+
+    // Separate effect for saving with optimized timing
+    $effect(() => {
+        $resumeMd;
+        $jobDescription;
+        
         if (saveTimeout !== null) {
-            // return;
             clearTimeout(saveTimeout);
         }
-        scoreTimeout = setTimeout(() => {   
-            score();
-        }, 500);
+        // Save less frequently to reduce IndexedDB writes
         saveTimeout = setTimeout(() => {
             saveCurrentProject();
-        }, 1000);
+        }, 3000);
     });
     $inspect($resumeHtml);
    
@@ -49,9 +66,10 @@
 </div>
 <style>
 	:global(.carta-font-code) {
-		font-family: monospace;
-		font-size: 1.1rem;
-		line-height: 1.1rem;
-		letter-spacing: normal;
+		font-family: "CaskaydiaCoveNF", "CaskaydiaCoveMono", monospace;
+		font-size: 0.875rem; /* Much smaller, readable size */
+		line-height: 1.25rem; /* Better line spacing */
+		letter-spacing: -0.025em; /* Optimized for nerd font */
+		font-feature-settings: "liga" 1, "calt" 1; /* Enable ligatures */
 	}
 </style>

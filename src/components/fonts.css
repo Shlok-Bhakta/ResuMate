@@ -1,17 +1,24 @@
-/* @font-face {
+@font-face {
   font-family: "CaskaydiaCoveNF";
   src: url("../../public/CaskCov.woff2") format("woff2");
-} */
+  font-display: swap; /* Better performance */
+}
 
 @font-face {
   font-family: "CaskaydiaCoveMono";
   src: url("../../public/CaskCovMono.woff2") format("woff2");
+  font-display: swap; /* Better performance */
 }
 
-/* .nerdfont {
-    font-family: "CaskaydiaCoveNF";
-} */
-
 .nerdfont {
+    font-family: "CaskaydiaCoveNF", "CaskaydiaCoveMono", monospace;
+}
+
+/* Additional utility classes for nerd font usage */
+.nerdfont-mono {
     font-family: "CaskaydiaCoveMono", monospace;
+}
+
+.nerdfont-regular {
+    font-family: "CaskaydiaCoveNF", monospace;
 }

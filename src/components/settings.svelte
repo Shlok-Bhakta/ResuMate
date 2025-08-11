@@ -98,23 +98,25 @@
             carta2 = null;
         };
     });
+    // Optimize header rebuilding with debounced effect and proper dependencies
+    let headerUpdateTimeout: ReturnType<typeof setTimeout> | null = null;
+    
     $effect(() => {
-        // rebuild the header when any values change
-        $name;
-        $email;
-        $enableEmail;
-        $phone;
-        $enablePhone;
-        $website;
-        $enableWebsite;
-        $linkedin;
-        $enableLinkedin;
-        $github;
-        $enableGithub;
-        $address;
-        $enableAddress;
-        $showUSCitizenship;
-        createHeader();
+        // Group all header-related dependencies
+        const deps = [
+            $name, $email, $enableEmail, $phone, $enablePhone,
+            $website, $enableWebsite, $linkedin, $enableLinkedin,
+            $github, $enableGithub, $address, $enableAddress, $showUSCitizenship
+        ];
+        
+        // Debounce header updates to avoid excessive rebuilding
+        if (headerUpdateTimeout) {
+            clearTimeout(headerUpdateTimeout);
+        }
+        
+        headerUpdateTimeout = setTimeout(() => {
+            createHeader();
+        }, 100); // Small debounce for better UX
     });
 
     function handleFileUpload(event: any) {

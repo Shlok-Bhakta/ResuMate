@@ -7,30 +7,38 @@
     import Settings from "./settings.svelte";
     import Topbar from "./nav/topbar.svelte";
     import "./fonts.css";
-    if ($keywords.length === 0) {
-        fetch("/ResuMate/keywords.txt")
-            .then((response) => response.text())
-            .then((text) => {
-                // split skills by new line set all to lowercase and remove duplicates
-                let textcleaned = text
-                    .split("\n")
-                    .map((skill) => skill.toLowerCase())
-                    .filter(
-                        (skill, index, self) => self.indexOf(skill) === index,
-                    );
-                // sort the skills by length for comparison later
-                textcleaned.sort((a, b) => b.length - a.length);
-                $keywords = textcleaned;
-                // $keywords = text.split("\n").map((skill) => skill.toLowerCase());
-            })
-            .catch((err) => {
-                console.log(err);
-            });
-    }
+    // Optimize initial data loading with better performance
+    let keywordsLoaded = false;
+    let headerInitialized = false;
 
-    if ($header == ""){
-        createHeader();
-    }
+    $effect(() => {
+        if (!keywordsLoaded && $keywords.length === 0) {
+            keywordsLoaded = true;
+            fetch("/ResuMate/keywords.txt")
+                .then((response) => response.text())
+                .then((text) => {
+                    // Optimized processing with Set for better deduplication
+                    const skillsSet = new Set(
+                        text.split("\n")
+                            .map(skill => skill.toLowerCase().trim())
+                            .filter(skill => skill.length > 0)
+                    );
+                    // Convert back to array and sort by length for better matching
+                    const textcleaned = Array.from(skillsSet).sort((a, b) => b.length - a.length);
+                    $keywords = textcleaned;
+                })
+                .catch((err) => {
+                    console.error("Failed to load keywords:", err);
+                });
+        }
+    });
+
+    $effect(() => {
+        if (!headerInitialized && $header === "") {
+            headerInitialized = true;
+            createHeader();
+        }
+    });
 
 
 

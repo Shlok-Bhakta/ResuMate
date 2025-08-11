@@ -15,11 +15,8 @@
 
     } from "$utils";
 
-    // start a ping on stores
-    $combinedScore = $combinedScore;
-    $jobKeywords = $jobKeywords;
-    $resumeKeywords = $resumeKeywords;
-    $overlappingKeywords = $overlappingKeywords;
+    // Remove redundant reactive pings - these are unnecessary and hurt performance
+    // The stores are already reactive, no need to reassign them to themselves
 </script>
 
 {#if $jobKeywords}
@@ -70,6 +67,7 @@
                     </div>
                     <div
                         class="flex flex-row flex-wrap content-start overflow-y-auto gap-1 scrollbar-thin scrollbar-thumb-overlay0 scrollbar-track-crust pr-1 h-[calc(100svh-15rem)]"
+                        style="contain: layout style paint; will-change: scroll-position;"
                     >
                         {#each $jobKeywords as jobKeyword}
                             <div
@@ -99,6 +97,7 @@
                     </div>
                     <div
                         class="flex flex-row flex-wrap content-start overflow-y-auto gap-1 scrollbar-thin scrollbar-thumb-overlay0 scrollbar-track-crust pr-1 h-[calc(100svh-15rem)]"
+                        style="contain: layout style paint; will-change: scroll-position;"
                     >
                         {#each $resumeKeywords as resumeKeyword}
                             <div
