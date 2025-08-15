@@ -4,6 +4,7 @@
     import Pdfpreview from "./resume/pdfpreview.svelte";
     import Displayscores from "./resume/displayscores.svelte";
     import JobFetcher from "./JobFetcher.svelte";
+    import WelcomeModal from "./WelcomeModal.svelte";
     import {
         keywords,
         header,
@@ -70,6 +71,9 @@
         {/if}
     </div>
 </LayoutRoot>
+
+<!-- Welcome Modal for first-time users -->
+<WelcomeModal />
 
 <style>
     .blob {

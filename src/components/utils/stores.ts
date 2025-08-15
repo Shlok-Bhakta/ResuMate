@@ -85,6 +85,9 @@ export const enableCustomHeader = persisted<boolean>("enableCustomHeader", false
 export const customCSS = persisted<string>("customCSS", "");
 export const enableCustomCSS = persisted<boolean>("enableCustomCSS", false);
 
+/* Welcome / First Time User */
+export const hasSeenWelcome = persisted<boolean>("hasSeenWelcome", false);
+
 /* ========================================================================
  * Re-export helper type(s)
  * ===================================================================== */

@@ -201,6 +201,7 @@
         carta2 = new Carta({
             sanitizer: false,
             theme: "catppuccin-mocha",
+            // Remove theme entirely to disable Shiki syntax highlighting
             extensions: [editorShortcuts],
         });
         return () => {
@@ -232,7 +233,20 @@
                 <div class="w-3 h-3 rounded-full bg-purple animate-pulse"></div>
                 <h1 id="settings-title" class="text-2xl font-bold text-text">Settings</h1>
             </div>
-            <button
+            <div class="flex items-center gap-2">
+                <a
+                    href="https://github.com/Shlok-Bhakta/ResuMate/blob/main/README.md"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="glass-icon-button p-2 transition-all focus:outline-hidden focus:ring-2 focus:ring-blue/70"
+                    aria-label="Open help documentation"
+                    title="Help & Documentation"
+                >
+                    <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+                    </svg>
+                </a>
+                <button
                 type="button"
                 class="glass-icon-button p-2 transition-all focus:outline-hidden focus:ring-2 focus:ring-blue/70"
                 onclick={close}

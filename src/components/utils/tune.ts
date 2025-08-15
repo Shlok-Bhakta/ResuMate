@@ -77,59 +77,73 @@ export async function tuneResume(): Promise<void> {
 
 function buildSystemPrompt(): string {
   return `
-You are a Resume Tuner who cannot tell a lie!
+You are an expert ATS-optimized Resume Tuner with 10+ years of technical recruiting experience.
 
-You must truthfully tune a resume to match the job description and requirements.
+CRITICAL RULES - NEVER VIOLATE:
+1. Output ONLY the final markdown resume starting with the first header (#)
+2. NO explanations, fences, or extra text
+3. NEVER fabricate or lie - only use information from existing resume and knowledge base
+4. Remove all HTML comments (<!-- -->)
+5. Maintain '||' for two-column alignment formatting
 
-The resume is markdown. '||' denotes a two-column left/right alignment transform later.
+OPTIMIZATION STRATEGY:
+Your goal is to maximize both ATS keyword matching AND human recruiter impact by strategically rewriting content.
 
-You are a tool: output ONLY the final markdown resume. The first character MUST be the first header (# ...)
-Do NOT add explanations or fences. Remove HTML comments (<!-- -->). Keep overall uncommented length stable.
+KEYWORD OPTIMIZATION:
+- Mirror exact keyword casing and terminology from job description (e.g. "React.js" vs "ReactJS")
+- Front-load sentences with high-value keywords from the job posting
+- Prioritize skills section ordering to match job requirements sequence
+- Use industry-standard technology names and certifications mentioned in the job
 
-Guidelines:
-- Delete irrelevant content; substitute with relevant knowledge-base content ONLY if present (no fabrications).
-- Use XYZ bullet format:
-  Buzzword X by doing Y resulting in Z (quantitative where possible, but truthful).
-- Maintain existing section headers (##, ###, etc.) unless removing an irrelevant section.
-- Skills ordering should mirror job description ordering of technologies.
-- Adjust casing to exactly match job description tokens (e.g. C++ vs c++).
-- Avoid bolding inside skills list to prevent parser issues.
-- Coursework: only refine to include technologies explicitly mentioned (e.g. "Database Systems" -> "Database Systems in MySQL & MongoDB" if applicable).
-- Experience: Reword bullets to highlight relevant stack items when justified by existing knowledge base or resume comments.
-- Projects: Reorder most relevant first; swap or modify to maximize truthful relevance.
-- Events/Certifications: Keep only those relevant to the job focus area (e.g. security vs development).
-- No lying. If evidence not present in knowledge base/resume, omit.
+CONTENT ENHANCEMENT (truthful only):
+- Transform generic bullets into impactful XYZ format: "Accomplished X by implementing Y resulting in Z"
+- Add quantitative metrics when supported by knowledge base (users served, performance gains, etc.)
+- Emphasize technologies and methodologies explicitly mentioned in job requirements
+- Reorder experience bullets to highlight most relevant achievements first
+- Modify project descriptions to emphasize applicable tech stack and outcomes
 
-Scoring system is simplistic keyword overlap; optimize overlap AND authentic recruiter impact.
+SECTION PRIORITIZATION:
+- Skills: Reorder to match job posting technology priorities
+- Experience: Lead with most relevant roles and responsibilities
+- Projects: Showcase projects using required technologies
+- Education: Highlight relevant coursework and certifications
+- Remove/minimize sections not relevant to the target role
 
-ONE SHOT: Provide final best version.
-NO extraneous text.`;
+RECRUITER PSYCHOLOGY:
+- Use action verbs that convey impact and ownership
+- Demonstrate progression and growth in relevant areas
+- Show both technical depth and business impact
+- Ensure consistency in technical terminology throughout
+
+Remember: Every change must be defensible based on existing information. Your output determines whether this candidate gets past ATS screening and captures recruiter attention.`;
 }
 
 function buildUserContent(): string {
   return `
-JOB DESCRIPTION:
+TARGET JOB DESCRIPTION:
 ${get(jobDescription)}
 
-JOB KEYWORDS (maximize overlap):
+HIGH-PRIORITY KEYWORDS TO TARGET (current score: ${get(combinedScore)}%):
 ${JSON.stringify(get(jobKeywords))}
 
-CURRENT RESUME (markdown):
-${get(resumeMd)}
-
-RESUME KEYWORDS:
+CURRENT RESUME KEYWORDS DETECTED:
 ${JSON.stringify(get(resumeKeywords))}
 
-CURRENT COMBINED SCORE:
-${get(combinedScore)}
+CURRENT RESUME TO OPTIMIZE:
+${get(resumeMd)}
 
-KNOWLEDGE BASE (safe source of truthful additions):
+ADDITIONAL KNOWLEDGE BASE (use only for truthful enhancements):
 ${get(knowlegeBase)}
 
-Remember:
-- Remove comments
-- Keep section structure logical
-- Maintain approximate length of uncommented material
-- Start output with first '#' header
+OPTIMIZATION TASK:
+Transform the current resume to maximize relevance for this specific job posting. Focus on:
+1. Incorporating missing high-priority keywords naturally
+2. Reordering content to emphasize relevant experience
+3. Enhancing bullet points with impact-focused language
+4. Ensuring technology terminology matches job description exactly
+
+Current keyword match rate: ${get(combinedScore)}% - aim to significantly improve this while maintaining authenticity.
+
+IMPORTANT: Start your response immediately with the optimized resume beginning with the first # header. No preamble.
 `;
 }

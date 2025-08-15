@@ -4,8 +4,8 @@
     import { resumeMd, resumeHtml, score, jobDescription, keywords, saveCurrentProject, header, editorShortcuts, tableify, saveState} from "$utils";
     let carta = new Carta({
             sanitizer: false,
-            theme: "catppuccin-mocha",
-
+			theme: "catppuccin-mocha",
+            // Remove theme entirely to disable Shiki syntax highlighting
             extensions: [
                 editorShortcuts
             ]

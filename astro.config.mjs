@@ -17,6 +17,9 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    define: {
+      __ENABLE_CARTA_SSR_HIGHLIGHTER__: false
+    },
     build: {
       rollupOptions: {
         output: {
